@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Speech to ISL Assistant</h2>
+    <p>Click the button below to start the assistant:</p>
+
+    <!-- BUTTON -->
+    <button onclick="startAssistant()" class="btn btn-primary">
+        🎤 Start Assistant
+    </button>
+
+    <!-- RESULT -->
+    <p id="resultText"></p>
+    <img id="gifImage" width="300"/>
+
+    <!-- JAVASCRIPT (STEP 3 HERE) -->
+    <script>
+        function startAssistant() {
+            fetch('/run_assistant')
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+
+                if (data.text) {
+                    document.getElementById("resultText").innerText = "You said: " + data.text;
+                }
+
+                if (data.gif_path) {
+                    document.getElementById("gifImage").src = data.gif_path;
+                }
+            })
+            .catch(error => console.error(error));
+        }
+    </script>
+
+{% endblock %}
